@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WeatherNow - Forecast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header with search -->
+      <header class="header">
+        <div class="search-bar">
+          <i class="fas fa-location-dot"></i>
+          <input id="q" type="search" placeholder="Search city or ZIP..." />
+          <button id="searchBtn" type="button"><i class="fas fa-search"></i></button>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <!-- Welcome Section -->
+        <div id="welcomeSection" class="welcome-section">
+          <div class="welcome-content">
+            <h1>WeatherNow</h1>
+            <p class="welcome-subtitle">Get accurate weather forecasts for any city</p>
+            <div class="welcome-features">
+              <div class="feature">
+                <i class="fas fa-cloud-sun"></i>
+                <span>Current Weather</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-chart-line"></i>
+                <span>Hourly Charts</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-calendar-days"></i>
+                <span>10-Day Forecast</span>
+              </div>
+            </div>
+            <p class="welcome-hint">👉 Start by searching for a city above</p>
+          </div>
+        </div>
+
+        <!-- Current weather card -->
+        <div id="currentCard" class="current-card hidden">
+          <div class="current-top">
+            <div class="location-time">
+              <div id="locationName" class="location">--</div>
+              <div id="dateTime" class="datetime">--</div>
+              <div id="condition" class="condition">--</div>
+            </div>
+            <div class="icon-temp">
+              <img id="weatherIcon" src="" alt="weather" class="weather-icon" />
+              <div id="temperature" class="temperature">--°</div>
+            </div>
+          </div>
+
+          <!-- Quick stats -->
+          <div class="quick-stats">
+            <div class="stat">
+              <span class="stat-label">Precipitation</span>
+              <span id="precipitation" class="stat-value">--</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Humidity</span>
+              <span id="humidity" class="stat-value">--</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Wind</span>
+              <span id="wind" class="stat-value">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div id="tabsContainer" class="tabs-container hidden">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="temp">
+              <i class="fas fa-thermometer-half"></i> Temperature
+            </button>
+            <button class="tab-btn" data-tab="precip">
+              <i class="fas fa-cloud-rain"></i> Precipitation
+            </button>
+            <button class="tab-btn" data-tab="wind">
+              <i class="fas fa-wind"></i> Wind
+            </button>
+          </div>
+
+          <!-- Chart container -->
+          <div id="chartContainer" class="chart-container">
+            <canvas id="weatherChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 10-Day Forecast -->
+        <div id="forecastSection" class="forecast-section hidden">
+          <h2 class="section-title">10-Day Forecast</h2>
+          <div id="forecastCards" class="forecast-cards">
+            <!-- forecast cards populated by JS -->
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Powered by WeatherAPI.com</p>
+      </footer>
+
+      <!-- Day Detail Modal -->
+      <div id="dayModal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modalDayName"></h2>
+            <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+          </div>
+          <div id="dayDetailChart" class="chart-container">
+            <canvas id="dayDetailCanvas"></canvas>
+          </div>
+          <div id="hourlyData" class="hourly-data"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
